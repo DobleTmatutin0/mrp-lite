@@ -1,0 +1,10 @@
+{
+    "/rest": {
+        "target": "http://mrp-backend:8080",
+        "secure": false,
+        "changeOrigin": true,
+        "pathRewrite": {
+            "^/rest": "/"
+        }
+    }
+}

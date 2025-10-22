@@ -1,0 +1,50 @@
+# language: es
+
+Característica: administra planificación de pedidos de fabricación
+    Planifica, replanifica pedidos planificados y nuevos generados
+
+
+Esquema del escenario: Planificación sobre un taller seleccionado de un producto
+    Dado el producto: "<producto>"
+    Y el taller: "<taller>"
+    Y tomando como base de planificación la fecha "<fecha>"
+    Cuando se solicita planificar con esquema de pronta entregar
+    Entonces se obtiene el <status> y la "<respuesta>"
+
+    Ejemplos:
+
+    | producto        | taller |   fecha    |status | respuesta                                                   |
+    | mesa 1.80x0.70  | este   | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | mesa 2x1        | este   | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | silla estándar  | este   | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | banqueta        | este   | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | zócalos de 1.5m | centro | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | zócalos de 2m   | centro | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | zócalos de 2.5m | centro | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | puerta estándar | este   | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | puerta doble    | este   | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+    | perchero de pie | oeste  | 2023/01/01 | 200   | Producto planificado pronta entrega en taller correctamente |
+
+
+
+
+Esquema del escenario: Planificación de ENTREGA TARDIA sobre un taller seleccionado de un producto
+    Dado el Producto: "<producto>" 
+    Y el Taller: "<taller>"
+    Y tomando como base de planificación la Fecha de entrega "<fecha>"
+    Cuando se solicita planificar con entrega tardía EDF
+    Entonces se Obtiene el <status> y la "<respuesta>"
+
+    Ejemplos:
+
+    | producto        | taller |   fecha    | status | respuesta                                                   |
+    | mesa 1.80x0.70  | este   | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | mesa 2x1        | este   | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | silla estándar  | este   | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | banqueta        | este   | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | zócalos de 1.5m | centro | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | zócalos de 2m   | centro | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | zócalos de 2.5m | centro | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | puerta estándar | este   | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | puerta doble    | este   | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |
+    | perchero de pie | oeste  | 2023/01/31 |  200   | Producto planificado entrega tardia en taller correctamente |

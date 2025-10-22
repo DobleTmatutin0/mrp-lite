@@ -1,0 +1,35 @@
+<div *ngIf = "cliente">
+    <h2>{{ cliente.razon_social | uppercase }}</h2>
+    <form #form = "ngForm">
+        <div class="form-group">
+            <label for="cuit">Cuit</label>
+            <input name="cuit"
+                placeholder="Cuit"
+                class="form-control"
+                [(ngModel)]="cliente.cuit"
+                required #cuit="ngModel"
+            >
+            <div *ngIf="cuit.invalid && (cuit.dirty || cuit.touched)" class="alert">
+                <div *ngIf="cuit.errors?.['required']">
+                    El cuit es obligatorio.
+                </div>
+            </div>
+        </div>
+        <div class = "form-group">
+            <label for = "razon_social">Razon Social:</label>
+            <input name="razon_social"
+                placeholder="Razon Social"
+                class="form-control"
+                [(ngModel)]="cliente.razon_social"
+                required #razon_social="ngModel"
+            >
+            <div *ngIf="razon_social.invalid && (razon_social.dirty || razon_social.touched)" class="alert">
+                <div *ngIf="razon_social.errors?.['required']">
+                    la razon social es requerida.
+                </div>
+            </div>
+        </div>
+        <button (click) = "goBack()" class="btn btn-danger">Atras</button>
+        <button (click) = "save()" class="btn btn-success" [disabled]="form.invalid">Guardar</button>
+    </form>
+</div>

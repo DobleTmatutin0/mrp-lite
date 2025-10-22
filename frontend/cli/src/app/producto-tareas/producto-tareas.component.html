@@ -1,0 +1,36 @@
+<h2>Productos</h2>
+&nbsp;
+<div class="text-end mb-3">
+    <a routerLink = '/productos/new' class="btn btn-success">Nuevo Producto</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor = "let producto of productos; index as i">
+                <td>{{ i + 1}}</td>
+                <td>{{ producto.nombre }}</td>
+                <td>
+                <a routerLink = '/productos/{{producto.nombre}}'>
+                        <i class = "fa fa-pencil-square-o" aria-hidden = "true"></i>
+                    </a>
+                </td>
+                <td>
+                    <!-- <a (click) = "remove(producto.nombre)" [routerLink] = "">
+                        <i class = "fa fa-trash-o text-danger" aria-hidden = "true"></i>
+                    </a> -->
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+
+        </tfoot>
+    </table>
+</div>

@@ -1,0 +1,91 @@
+<div *ngIf = "producto">
+    <h2>
+        {{
+            producto && producto.id
+                ? (producto.nombre | uppercase)
+                : "Nuevo Producto"
+        }}
+    </h2>
+    <form #form = "ngForm">
+        <div class="form-group inline">
+            <label for="nombreProducto">Nombre del Producto</label>
+            <input class="form-control"
+                name="nombreProducto"
+                placeholder="Nombre del Producto"
+                [(ngModel)] = "producto.nombre"
+                required #nombreProducto = "ngModel"
+            >
+        </div>
+        <div *ngIf="nombreProducto.invalid && (nombreProducto.dirty || nombreProducto.touched)" class="alert">
+            <div *ngIf="nombreProducto.errors?.['required']">
+                El nombre del producto es obligatorio.
+            </div>
+        </div>
+        <!-- TAREAS -->
+        <div class="table-responsive">
+            <table class="table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Orden de la tarea</th>
+                        <th>Tiempo</th>
+                        <th>Tipo de Equipo Requerido</th>
+                        <th>
+                            <button (click) = "addTarea()" class = "btn btn-success">
+                                Agregar Tarea
+                            </button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor = "let tarea of producto.tareas; index as i">
+                        <td>{{ i + 1}}</td>
+                        <td>
+                            <input class="form-control"
+                            name = "nombreTarea {{i}}"
+                            placeholder = "Nombre de la Tarea"
+                            [(ngModel)] = "tarea.nombre"
+                            >
+                        </td>
+                        <td>
+                            <input class="form-control"
+                            name = "ordenTarea {{i}}"
+                            placeholder = "Orden de realizacion de las tareas"
+                            [(ngModel)] = "tarea.orden"
+                            >
+                        </td>
+                        <td>
+                            <input class="form-control"
+                            name = "tiempoTarea {{i}}"
+                            placeholder = "Tiempo de la Tarea"
+                            [(ngModel)] = "tarea.tiempo"
+                            >
+                        </td>
+                        <td>
+                            <input class="form-control"
+                                [(ngModel)] = "tarea.tipoEquipo"
+                                name = "tipoEquipoTarea {{i}}"
+                                placeholder = "Tipo de equipo necesario para realizar la tarea"
+                                required
+                                [editable] = false
+                                [ngbTypeahead] = "searchTipoEquipo"
+                                [resultFormatter] = "resultFormat"
+                                [inputFormatter] = "inputFormat"
+                            >
+                        </td>
+                        <td>
+                            <button>
+                                <i class = "fa fa-trash-o text-danger" aria-hidden = "true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class = "text-end mb-3">
+            <button (click)="goBack()" class="btn btn-danger">Atras</button>
+            <button (click)="save()" [disabled]="!form.valid" class="btn btn-success">Guardar</button>
+        </div>
+    </form>
+</div>

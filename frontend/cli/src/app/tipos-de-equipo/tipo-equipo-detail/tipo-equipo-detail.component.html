@@ -1,0 +1,23 @@
+<div *ngIf = "tipoEquipo">
+    <h2>{{ tipoEquipo.nombre | uppercase }}</h2>
+    <form #form = "ngForm">
+        <div class = "form-group">
+            <label for="nombre">Nombre</label>
+            <input name="nombre"
+                placeholder="Nombre del Tipo Equipo"
+                class="form-control"
+                [(ngModel)]="tipoEquipo.nombre"
+                required #nombre = "ngModel"
+            >
+            <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="alert">
+                <div *ngIf="nombre.errors?.['required']">
+                    El nombre es obligatorio.
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="text-end mb-3">
+        <button (click) = "goBack()" class="btn btn-danger">Atras</button>
+        <button (click) = "save()" class="btn btn-success" [disabled]="form.invalid">Guardar</button>
+    </div>
+</div>

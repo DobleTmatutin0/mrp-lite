@@ -1,0 +1,90 @@
+<div *ngIf = "taller">
+    <h2> 
+        {{
+            taller && taller.id
+                ? (taller.nombre | uppercase)
+                : "Nuevo Taller"
+        }}
+    </h2>
+    <form #form = "ngForm">
+        <div class="form-group inline">
+            <label for="codigoTaller">Codigo del Taller</label>
+            <input name="codigoTaller"
+                placeholder="Codigo del Taller"
+                class="form-control"
+                [(ngModel)] = "taller.codigo"
+                required #codigoTaller = "ngModel"
+            >
+        </div>
+        <div *ngIf="codigoTaller.invalid && (codigoTaller.dirty || codigoTaller.touched)" class="alert">
+            <div *ngIf="codigoTaller.errors?.['required']">
+                El codigo es obligatorio.
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input name="nombre"
+                placeholder="Nombre del Taller"
+                class="form-control"
+                [(ngModel)] = "taller.nombre"
+            >
+        </div>
+        <div class = "table-responsive">
+            <table class = "table table-striped table-sm">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Codigo</th>
+                        <th>Capacidad de Produccion</th>
+                        <th>Tipo de Equipo</th>
+                        <th>
+                            <button (click) = "addEquipo()" class="btn btn-success">
+                                Agregar Equipo
+                            </button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor = "let equipo of taller.equipos; index as i">
+                        <td> {{ i + 1}}</td>
+                        <td>
+                            <input class = "form-control"
+                                name = "codigo {{i}}"
+                                placeholder = "Codigo del Equipo"
+                                [(ngModel)] = "equipo.codigo"
+                            >
+                        </td>
+                        <td>
+                            <input class = "form-control"
+                                name = "capacidad {{i}}"
+                                placeholder = "Capacidad de Produccion"
+                                [(ngModel)] = "equipo.capacidad"
+                            >
+                        </td>
+                        <td>
+                            <input class = "form-control"
+                                [(ngModel)] = "equipo.tipoEquipo"
+                                [name]="'tipoEquipo' + i"
+                                placeholder = "Buscar tipo de equipo"
+                                required
+                                [ngbTypeahead] = "searchTipoEquipo"
+                                [editable] = false
+                                [resultFormatter] = "resultFormat"
+                                [inputFormatter] = "inputFormat"
+                            >
+                        </td>
+                        <td>
+                            <button>
+                                <i class = "fa fa-trash-o text-danger" aria-hidden = "true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class = "text-end mb-3">
+            <button (click)="goBack()" class="btn btn-danger">Atras</button>
+            <button (click)="save()" [disabled]="!form.valid" class="btn btn-success">Guardar</button>
+        </div>
+    </form>
+</div>

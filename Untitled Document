@@ -1,0 +1,31 @@
+select t 
+from taller t
+where 0 = {
+
+    select distinct t.tipoequipo
+    form producto p
+    join p.tareas t
+    where p.id = :producto_id
+
+    exept 
+
+    select distinct  e.tipoequipo
+    from taller t
+    join equipo e
+    wheree t.id = :taller_id
+}
+
+
+comparar con respuesta de gpt:
+SELECT COUNT(teNec)
+FROM Producto p
+JOIN p.tareas t
+JOIN t.tipoEquipo teNec
+WHERE p.id = :productoId
+AND teNec NOT IN (
+    SELECT DISTINCT teDisp
+    FROM Equipo e
+    JOIN e.tipoEquipo teDisp
+    WHERE e.taller.id = :tallerId
+)
+
